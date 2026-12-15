@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon_droplet, icon_flask, icon_clock %}
+
+{% block title %}Histórico de Cuidados{% endblock %}
+
+{% block content %}
+
+  <div class="page-header">
+    <div>
+      <h1>Histórico de Cuidados</h1>
+      <p class="page-subtitle">{{ eventos|length }} registro(s) encontrado(s)</p>
+    </div>
+  </div>
+
+  <form method="get" action="{{ url_for('historico') }}" class="form-card filtros-card">
+    <div class="form-row form-row-filtros">
+      <div class="form-group">
+        <label for="planta_id">Planta</label>
+        <select id="planta_id" name="planta_id">
+          <option value="">Todas as plantas</option>
+          {% for planta in todas_plantas %}
+            <option value="{{ planta.id }}" {% if filtro_planta_id == planta.id|string %}selected{% endif %}>
+              {{ planta.nome }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tipo">Tipo de atividade</label>
+        <select id="tipo" name="tipo">
+          <option value="" {% if filtro_tipo == '' %}selected{% endif %}>Todas</option>
+          <option value="rega" {% if filtro_tipo == 'rega' %}selected{% endif %}>Rega</option>
+          <option value="adubacao" {% if filtro_tipo == 'adubacao' %}selected{% endif %}>Adubação</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="data_inicio">De</label>
+        <input type="date" id="data_inicio" name="data_inicio" value="{{ filtro_data_inicio }}">
+      </div>
+
+      <div class="form-group">
+        <label for="data_fim">Até</label>
+        <input type="date" id="data_fim" name="data_fim" value="{{ filtro_data_fim }}">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="{{ url_for('historico') }}" class="btn btn-secondary">Limpar filtros</a>
+      <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+  </form>
+
+  {% if eventos %}
+    <ul class="timeline">
+      {% for evento in eventos %}
+        <li class="timeline-item timeline-{{ evento.tipo }}">
+          <div class="timeline-icon">
+            {% if evento.tipo == 'rega' %}{{ icon_droplet("icon") }}{% else %}{{ icon_flask("icon") }}{% endif %}
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-top">
+              <span class="timeline-titulo">
+                {{ evento.planta.nome }} &mdash;
+                {% if evento.tipo == 'rega' %}Rega{% else %}Adubação{% endif %}
+              </span>
+              <span class="timeline-data">{{ evento.data | data_br }}</span>
+            </div>
+            {% if evento.tipo == 'adubacao' and evento.detalhe %}
+              <p class="timeline-detalhe">Fertilizante: {{ evento.detalhe }}</p>
+            {% endif %}
+            {% if evento.observacoes %}
+              <p class="timeline-detalhe">{{ evento.observacoes }}</p>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state empty-state-lg">
+      {{ icon_clock("icon-xl") }}
+      <h3>Nenhum registro encontrado</h3>
+      <p>Ajuste os filtros ou registre uma rega/adubação na Agenda de Cuidados.</p>
+    </div>
+  {% endif %}
+
+{% endblock %}

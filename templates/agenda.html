@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon_leaf, icon_droplet, icon_flask, icon_alert, icon_check_circle, icon_calendar %}
+
+{% block title %}Agenda de Cuidados{% endblock %}
+
+{% block content %}
+
+  <div class="page-header">
+    <div>
+      <h1>Agenda de Cuidados</h1>
+      <p class="page-subtitle">Controle de rega e adubação das suas plantas.</p>
+    </div>
+  </div>
+
+  {% macro lista_plantas(lista, vazio_texto) %}
+    {% if lista %}
+      <div class="agenda-list">
+        {% for planta in lista %}
+          <div class="agenda-item">
+            <div class="agenda-item-foto">
+              {% if planta.foto %}
+                <img src="{{ url_for('static', filename='img/uploads/' ~ planta.foto) }}" alt="Foto de {{ planta.nome }}">
+              {% else %}
+                <div class="foto-placeholder">{{ icon_leaf("icon") }}</div>
+              {% endif %}
+            </div>
+
+            <div class="agenda-item-info">
+              <span class="agenda-item-nome">{{ planta.nome }}</span>
+              <span class="agenda-item-data">
+                {% if planta.proxima_rega %}
+                  Próxima rega: {{ planta.proxima_rega | data_br }}
+                  {% if planta.dias_para_proxima_rega is not none and planta.dias_para_proxima_rega < 0 %}
+                    <strong>(atrasada há {{ -planta.dias_para_proxima_rega }} dia(s))</strong>
+                  {% endif %}
+                {% else %}
+                  Nenhuma rega registrada ainda
+                {% endif %}
+              </span>
+            </div>
+
+            <span class="badge {{ status_classes[planta.status_rega] }}">{{ status_labels[planta.status_rega] }}</span>
+
+            <form method="post" action="{{ url_for('registrar_rega', planta_id=planta.id) }}" class="agenda-form-rega">
+              <input type="date" name="data_rega" value="{{ hoje.strftime('%Y-%m-%d') }}" required>
+              <button type="submit" class="btn btn-primary btn-sm">{{ icon_droplet("btn-icon") }} Regar agora</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>{{ vazio_texto }}</p>
+      </div>
+    {% endif %}
+  {% endmacro %}
+
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>{{ icon_alert("inline-icon") }} Pendentes ({{ pendentes|length }})</h2>
+    </div>
+    {{ lista_plantas(pendentes, "Nenhuma rega pendente no momento. Bom trabalho!") }}
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>{{ icon_calendar("inline-icon") }} Para hoje ({{ hoje_lista|length }})</h2>
+    </div>
+    {{ lista_plantas(hoje_lista, "Nenhuma rega prevista para hoje.") }}
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>{{ icon_check_circle("inline-icon") }} Em dia ({{ em_dia|length }})</h2>
+    </div>
+    {{ lista_plantas(em_dia, "Nenhuma planta com rega futura registrada.") }}
+  </section>
+
+  {% if sem_registro %}
+    <section class="section-block">
+      <div class="section-heading">
+        <h2>{{ icon_droplet("inline-icon") }} Sem registro de rega ({{ sem_registro|length }})</h2>
+      </div>
+      {{ lista_plantas(sem_registro, "") }}
+    </section>
+  {% endif %}
+
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>{{ icon_flask("inline-icon") }} Registrar adubação</h2>
+    </div>
+
+    {% if plantas %}
+      <div class="form-card">
+        <form method="post" action="{{ url_for('registrar_adubacao') }}" class="form-row form-row-adubacao">
+          <div class="form-group">
+            <label for="planta_id">Planta *</label>
+            <select id="planta_id" name="planta_id" required>
+              <option value="" disabled selected>Selecione uma planta</option>
+              {% for planta in plantas %}
+                <option value="{{ planta.id }}">{{ planta.nome }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="data_adubacao">Data *</label>
+            <input type="date" id="data_adubacao" name="data_adubacao" value="{{ hoje.strftime('%Y-%m-%d') }}" required>
+          </div>
+          <div class="form-group">
+            <label for="tipo_fertilizante">Tipo de fertilizante</label>
+            <input type="text" id="tipo_fertilizante" name="tipo_fertilizante" placeholder="Ex: NPK 10-10-10">
+          </div>
+          <div class="form-group form-group-full">
+            <label for="observacoes_adubacao">Observações</label>
+            <input type="text" id="observacoes_adubacao" name="observacoes" placeholder="Observações adicionais (opcional)">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{ icon_flask("btn-icon") }} Registrar adubação</button>
+          </div>
+        </form>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>Cadastre ao menos uma planta para registrar adubações.</p>
+      </div>
+    {% endif %}
+  </section>
+
+{% endblock %}

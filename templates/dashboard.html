@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon_leaf, icon_alert, icon_droplet, icon_check_circle, icon_plus, icon_eye %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+  <div class="page-header">
+    <div>
+      <h1>Visão geral do seu jardim</h1>
+      <p class="page-subtitle">Acompanhe o estado das suas plantas e os próximos cuidados.</p>
+    </div>
+    <a href="{{ url_for('cadastrar_planta') }}" class="btn btn-primary">
+      {{ icon_plus("btn-icon") }} Nova planta
+    </a>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-verde">{{ icon_leaf("icon") }}</div>
+      <div>
+        <span class="stat-value">{{ total_plantas }}</span>
+        <span class="stat-label">Plantas cadastradas</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-alerta">{{ icon_alert("icon") }}</div>
+      <div>
+        <span class="stat-value">{{ cuidados_pendentes }}</span>
+        <span class="stat-label">Cuidados pendentes</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-azul">{{ icon_droplet("icon") }}</div>
+      <div>
+        <span class="stat-value">{{ proximos_dias }}</span>
+        <span class="stat-label">Regas nos próximos 7 dias</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-verde">{{ icon_check_circle("icon") }}</div>
+      <div>
+        <span class="stat-value">{{ total_cuidados_realizados }}</span>
+        <span class="stat-label">Cuidados realizados</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>Próximos cuidados</h2>
+      <a href="{{ url_for('agenda') }}" class="link-ver-mais">Ver agenda completa</a>
+    </div>
+
+    {% if proximos_cuidados %}
+      <div class="care-list">
+        {% for planta in proximos_cuidados %}
+          <div class="care-item">
+            <div class="care-item-foto">
+              {% if planta.foto %}
+                <img src="{{ url_for('static', filename='img/uploads/' ~ planta.foto) }}" alt="Foto de {{ planta.nome }}">
+              {% else %}
+                <div class="foto-placeholder">{{ icon_leaf("icon") }}</div>
+              {% endif %}
+            </div>
+            <div class="care-item-info">
+              <span class="care-item-nome">{{ planta.nome }}</span>
+              <span class="care-item-tipo">{{ icon_droplet("inline-icon") }} Rega prevista para {{ planta.proxima_rega | data_br }}</span>
+            </div>
+            <span class="badge {{ status_classes[planta.status_rega] }}">{{ status_labels[planta.status_rega] }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>Nenhum cuidado previsto ainda. Cadastre uma planta e registre a última rega para começar a acompanhar os prazos.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>Cadastradas recentemente</h2>
+      <a href="{{ url_for('listar_plantas') }}" class="link-ver-mais">Ver todas as plantas</a>
+    </div>
+
+    {% if plantas_recentes %}
+      <div class="plant-grid">
+        {% for planta in plantas_recentes %}
+          <div class="plant-card">
+            <div class="plant-card-foto">
+              {% if planta.foto %}
+                <img src="{{ url_for('static', filename='img/uploads/' ~ planta.foto) }}" alt="Foto de {{ planta.nome }}">
+              {% else %}
+                <div class="foto-placeholder">{{ icon_leaf("icon-lg") }}</div>
+              {% endif %}
+              <span class="badge badge-floating {{ status_classes[planta.status_rega] }}">{{ status_labels[planta.status_rega] }}</span>
+            </div>
+            <div class="plant-card-body">
+              <h3>{{ planta.nome }}</h3>
+              <p class="plant-especie">{{ planta.especie or "Espécie não informada" }}</p>
+              <a href="{{ url_for('detalhe_planta', planta_id=planta.id) }}" class="btn btn-secondary btn-block">
+                {{ icon_eye("btn-icon") }} Ver detalhes
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>Seu jardim ainda está vazio. <a href="{{ url_for('cadastrar_planta') }}">Cadastre sua primeira planta</a> para começar.</p>
+      </div>
+    {% endif %}
+  </section>
+
+{% endblock %}

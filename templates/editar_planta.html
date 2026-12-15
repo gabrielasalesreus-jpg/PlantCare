@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon_leaf, icon_x %}
+
+{% block title %}Editar Planta{% endblock %}
+
+{% block content %}
+
+  <div class="page-header">
+    <div>
+      <h1>Editar "{{ planta.nome }}"</h1>
+      <p class="page-subtitle">Atualize as informações da sua planta.</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <form method="post" enctype="multipart/form-data" novalidate>
+
+      {% if planta.foto %}
+        <div class="form-group foto-atual">
+          <label>Foto atual</label>
+          <div class="foto-atual-preview">
+            <img src="{{ url_for('static', filename='img/uploads/' ~ planta.foto) }}" alt="Foto de {{ planta.nome }}">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remover_foto"> Remover foto atual
+            </label>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nome">Nome popular *</label>
+          <input type="text" id="nome" name="nome" required maxlength="100" value="{{ planta.nome }}">
+        </div>
+
+        <div class="form-group">
+          <label for="especie">Espécie (opcional)</label>
+          <input type="text" id="especie" name="especie" maxlength="100" value="{{ planta.especie or '' }}">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="intervalo_rega">Intervalo de rega (dias) *</label>
+          <input type="number" id="intervalo_rega" name="intervalo_rega" required min="1" step="1"
+                 value="{{ planta.intervalo_rega }}">
+        </div>
+
+        <div class="form-group">
+          <label for="ultima_rega">Data da última rega</label>
+          <input type="date" id="ultima_rega" name="ultima_rega"
+                 value="{{ planta.ultima_rega.strftime('%Y-%m-%d') if planta.ultima_rega else '' }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="observacoes">Observações</label>
+        <textarea id="observacoes" name="observacoes" rows="4">{{ planta.observacoes or '' }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="foto">{{ "Substituir foto" if planta.foto else "Adicionar foto (opcional)" }}</label>
+        <input type="file" id="foto" name="foto" accept=".png,.jpg,.jpeg,.webp,.gif">
+        <span class="field-hint">Formatos aceitos: PNG, JPG, JPEG, WEBP ou GIF (até 5 MB).</span>
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ url_for('listar_plantas') }}" class="btn btn-secondary">{{ icon_x("btn-icon") }} Cancelar</a>
+        <button type="submit" class="btn btn-primary">{{ icon_leaf("btn-icon") }} Salvar alterações</button>
+      </div>
+
+    </form>
+  </div>
+
+{% endblock %}

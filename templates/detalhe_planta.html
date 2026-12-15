@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon_leaf, icon_droplet, icon_flask, icon_pencil, icon_trash, icon_calendar %}
+
+{% block title %}{{ planta.nome }}{% endblock %}
+
+{% block content %}
+
+  <div class="page-header">
+    <div>
+      <a href="{{ url_for('listar_plantas') }}" class="link-voltar">&larr; Voltar para Minhas Plantas</a>
+      <h1>{{ planta.nome }}</h1>
+      <p class="page-subtitle">{{ planta.especie or "Espécie não informada" }}</p>
+    </div>
+    <div class="form-actions form-actions-top">
+      <a href="{{ url_for('editar_planta', planta_id=planta.id) }}" class="btn btn-secondary">{{ icon_pencil("btn-icon") }} Editar</a>
+      <form method="post" action="{{ url_for('excluir_planta', planta_id=planta.id) }}" class="inline-form"
+            data-confirm="Tem certeza que deseja excluir &quot;{{ planta.nome }}&quot;? Essa ação não pode ser desfeita.">
+        <button type="submit" class="btn btn-danger">{{ icon_trash("btn-icon") }} Excluir</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-foto">
+      {% if planta.foto %}
+        <img src="{{ url_for('static', filename='img/uploads/' ~ planta.foto) }}" alt="Foto de {{ planta.nome }}">
+      {% else %}
+        <div class="foto-placeholder foto-placeholder-grande">{{ icon_leaf("icon-xl") }}</div>
+      {% endif %}
+      <span class="badge badge-bloco {{ status_classes[planta.status_rega] }}">{{ status_labels[planta.status_rega] }}</span>
+    </div>
+
+    <div class="detail-info">
+      <div class="info-item">
+        <span class="info-label">{{ icon_calendar("inline-icon") }} Cadastrada em</span>
+        <span class="info-value">{{ planta.data_cadastro | data_br }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">{{ icon_droplet("inline-icon") }} Intervalo de rega</span>
+        <span class="info-value">A cada {{ planta.intervalo_rega }} dia(s)</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">{{ icon_droplet("inline-icon") }} Última rega</span>
+        <span class="info-value">{{ planta.ultima_rega | data_br }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">{{ icon_calendar("inline-icon") }} Próxima rega</span>
+        <span class="info-value">{{ planta.proxima_rega | data_br }}</span>
+      </div>
+      {% if planta.observacoes %}
+        <div class="info-item info-item-full">
+          <span class="info-label">Observações</span>
+          <span class="info-value">{{ planta.observacoes }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="quick-actions-card">
+    <div class="quick-action">
+      <h3>{{ icon_droplet("inline-icon") }} Registrar rega</h3>
+      <form method="post" action="{{ url_for('registrar_rega', planta_id=planta.id) }}" class="form-inline-grid">
+        <input type="date" name="data_rega" value="{{ hoje.strftime('%Y-%m-%d') }}" required>
+        <input type="text" name="observacoes" placeholder="Observações (opcional)">
+        <button type="submit" class="btn btn-primary">Confirmar rega</button>
+      </form>
+    </div>
+
+    <div class="quick-action">
+      <h3>{{ icon_flask("inline-icon") }} Registrar adubação</h3>
+      <form method="post" action="{{ url_for('registrar_adubacao') }}" class="form-inline-grid">
+        <input type="hidden" name="planta_id" value="{{ planta.id }}">
+        <input type="date" name="data_adubacao" value="{{ hoje.strftime('%Y-%m-%d') }}" required>
+        <input type="text" name="tipo_fertilizante" placeholder="Tipo de fertilizante">
+        <input type="text" name="observacoes" placeholder="Observações (opcional)">
+        <button type="submit" class="btn btn-primary">Confirmar adubação</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>Histórico desta planta</h2>
+    </div>
+
+    {% if eventos %}
+      <ul class="timeline">
+        {% for evento in eventos %}
+          <li class="timeline-item timeline-{{ evento.tipo }}">
+            <div class="timeline-icon">
+              {% if evento.tipo == 'rega' %}{{ icon_droplet("icon") }}{% else %}{{ icon_flask("icon") }}{% endif %}
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="timeline-titulo">
+                  {% if evento.tipo == 'rega' %}Rega realizada{% else %}Adubação realizada{% endif %}
+                </span>
+                <span class="timeline-data">{{ evento.data | data_br }}</span>
+              </div>
+              {% if evento.tipo == 'adubacao' and evento.tipo_fertilizante %}
+                <p class="timeline-detalhe">Fertilizante: {{ evento.tipo_fertilizante }}</p>
+              {% endif %}
+              {% if evento.observacoes %}
+                <p class="timeline-detalhe">{{ evento.observacoes }}</p>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state">
+        <p>Nenhum cuidado registrado ainda para esta planta.</p>
+      </div>
+    {% endif %}
+  </section>
+
+{% endblock %}

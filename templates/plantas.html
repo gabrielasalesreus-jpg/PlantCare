@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon_leaf, icon_search, icon_plus, icon_pencil, icon_trash, icon_eye, icon_droplet %}
+
+{% block title %}Minhas Plantas{% endblock %}
+
+{% block content %}
+
+  <div class="page-header">
+    <div>
+      <h1>Minhas Plantas</h1>
+      <p class="page-subtitle">{{ plantas|length }} planta(s) cadastrada(s)</p>
+    </div>
+    <a href="{{ url_for('cadastrar_planta') }}" class="btn btn-primary">
+      {{ icon_plus("btn-icon") }} Nova planta
+    </a>
+  </div>
+
+  <form class="search-bar" method="get" action="{{ url_for('listar_plantas') }}">
+    {{ icon_search("icon") }}
+    <input type="text" name="q" placeholder="Pesquisar planta pelo nome..." value="{{ termo }}">
+    {% if termo %}
+      <a href="{{ url_for('listar_plantas') }}" class="search-clear">Limpar</a>
+    {% endif %}
+  </form>
+
+  {% if plantas %}
+    <div class="plant-grid">
+      {% for planta in plantas %}
+        <div class="plant-card">
+          <div class="plant-card-foto">
+            {% if planta.foto %}
+              <img src="{{ url_for('static', filename='img/uploads/' ~ planta.foto) }}" alt="Foto de {{ planta.nome }}">
+            {% else %}
+              <div class="foto-placeholder">{{ icon_leaf("icon-lg") }}</div>
+            {% endif %}
+            <span class="badge badge-floating {{ status_classes[planta.status_rega] }}">{{ status_labels[planta.status_rega] }}</span>
+          </div>
+          <div class="plant-card-body">
+            <h3>{{ planta.nome }}</h3>
+            <p class="plant-especie">{{ planta.especie or "Espécie não informada" }}</p>
+            <p class="plant-meta">
+              {{ icon_droplet("inline-icon") }}
+              {% if planta.proxima_rega %}
+                Próxima rega: {{ planta.proxima_rega | data_br }}
+              {% else %}
+                Nenhuma rega registrada
+              {% endif %}
+            </p>
+
+            <div class="plant-card-actions">
+              <a href="{{ url_for('detalhe_planta', planta_id=planta.id) }}" class="btn btn-secondary" title="Ver detalhes">
+                {{ icon_eye("btn-icon") }}
+              </a>
+              <a href="{{ url_for('editar_planta', planta_id=planta.id) }}" class="btn btn-secondary" title="Editar">
+                {{ icon_pencil("btn-icon") }}
+              </a>
+              <form method="post" action="{{ url_for('excluir_planta', planta_id=planta.id) }}"
+                    class="inline-form" data-confirm="Tem certeza que deseja excluir &quot;{{ planta.nome }}&quot;? Essa ação não pode ser desfeita.">
+                <button type="submit" class="btn btn-danger" title="Excluir">
+                  {{ icon_trash("btn-icon") }}
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state empty-state-lg">
+      {{ icon_leaf("icon-xl") }}
+      {% if termo %}
+        <h3>Nenhuma planta encontrada para "{{ termo }}"</h3>
+        <p>Tente pesquisar com outro termo ou <a href="{{ url_for('listar_plantas') }}">veja todas as plantas</a>.</p>
+      {% else %}
+        <h3>Seu jardim ainda está vazio</h3>
+        <p>Cadastre sua primeira planta para começar a organizar os cuidados.</p>
+        <a href="{{ url_for('cadastrar_planta') }}" class="btn btn-primary">{{ icon_plus("btn-icon") }} Cadastrar planta</a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+{% endblock %}

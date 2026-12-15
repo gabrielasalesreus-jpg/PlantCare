@@ -1,0 +1,915 @@
+/* =========================================================================
+   PlantCare - style.css
+   Identidade visual: minimalista, natural, tranquila.
+   ========================================================================= */
+
+:root {
+  --verde-escuro: #193D30;
+  --verde-principal: #315847;
+  --verde-claro: #E5EFE8;
+  --bege-claro: #F7F6F0;
+  --branco: #FFFFFF;
+  --cinza: #777777;
+
+  --cinza-claro: #EDEBE4;
+  --vermelho: #B3473F;
+  --vermelho-claro: #FBE9E7;
+  --amarelo: #B98B1D;
+  --amarelo-claro: #FBF1DD;
+  --azul: #3E6B8A;
+  --azul-claro: #E6EEF3;
+
+  --raio: 14px;
+  --raio-sm: 10px;
+  --sombra: 0 2px 10px rgba(25, 61, 48, 0.07);
+  --sombra-hover: 0 6px 18px rgba(25, 61, 48, 0.12);
+  --transicao: all 0.18s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bege-claro);
+  color: var(--verde-escuro);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--verde-principal);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  color: var(--verde-escuro);
+  margin: 0 0 4px 0;
+  font-weight: 650;
+}
+
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1.05rem; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.icon { width: 20px; height: 20px; }
+.icon-lg { width: 34px; height: 34px; }
+.icon-xl { width: 48px; height: 48px; color: var(--verde-principal); opacity: 0.5; }
+.btn-icon { width: 16px; height: 16px; flex-shrink: 0; }
+.nav-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.inline-icon { width: 15px; height: 15px; vertical-align: -3px; margin-right: 2px; }
+
+/* ---------------------------------------------------------------------
+   TOPO / NAVEGAÇÃO
+   --------------------------------------------------------------------- */
+
+.topbar {
+  background: var(--verde-escuro);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--branco);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.brand:hover { text-decoration: none; }
+.brand-icon { color: var(--verde-claro); display: flex; }
+.brand-icon .icon { width: 24px; height: 24px; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--branco);
+  cursor: pointer;
+  padding: 6px;
+}
+
+.main-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.78);
+  padding: 10px 14px;
+  border-radius: var(--raio-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: var(--transicao);
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--branco);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--verde-principal);
+  color: var(--branco);
+}
+
+/* ---------------------------------------------------------------------
+   LAYOUT GERAL
+   --------------------------------------------------------------------- */
+
+.page-content {
+  flex: 1;
+  padding: 32px 0 48px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.page-subtitle {
+  color: var(--cinza);
+  margin: 4px 0 0 0;
+  font-size: 0.95rem;
+}
+
+.link-voltar {
+  font-size: 0.85rem;
+  color: var(--cinza);
+}
+
+.section-block {
+  margin-bottom: 36px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.link-ver-mais {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.app-footer {
+  background: var(--verde-claro);
+  padding: 18px 0;
+  text-align: center;
+  color: var(--verde-principal);
+  font-size: 0.82rem;
+}
+
+/* ---------------------------------------------------------------------
+   MENSAGENS FLASH
+   --------------------------------------------------------------------- */
+
+.flash-wrapper {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flash {
+  padding: 12px 16px;
+  border-radius: var(--raio-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.flash-sucesso {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  border: 1px solid #c6ddcc;
+}
+
+.flash-erro {
+  background: var(--vermelho-claro);
+  color: var(--vermelho);
+  border: 1px solid #f0c9c5;
+}
+
+/* ---------------------------------------------------------------------
+   BOTÕES
+   --------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: var(--raio-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transicao);
+  font-family: inherit;
+}
+
+.btn:hover { text-decoration: none; }
+
+.btn-primary {
+  background: var(--verde-principal);
+  color: var(--branco);
+}
+
+.btn-primary:hover {
+  background: var(--verde-escuro);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--branco);
+  color: var(--verde-principal);
+  border-color: #dde3dc;
+}
+
+.btn-secondary:hover {
+  background: var(--verde-claro);
+}
+
+.btn-danger {
+  background: var(--branco);
+  color: var(--vermelho);
+  border-color: #f0c9c5;
+}
+
+.btn-danger:hover {
+  background: var(--vermelho-claro);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.inline-form {
+  display: inline-flex;
+}
+
+/* ---------------------------------------------------------------------
+   CARDS DE ESTATÍSTICA (DASHBOARD)
+   --------------------------------------------------------------------- */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.stat-card {
+  background: var(--branco);
+  border-radius: var(--raio);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--sombra);
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon .icon { width: 22px; height: 22px; }
+
+.stat-icon-verde { background: var(--verde-claro); color: var(--verde-principal); }
+.stat-icon-alerta { background: var(--vermelho-claro); color: var(--vermelho); }
+.stat-icon-azul { background: var(--azul-claro); color: var(--azul); }
+
+.stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  line-height: 1.1;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--cinza);
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   GRID DE PLANTAS (CARDS)
+   --------------------------------------------------------------------- */
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.plant-card {
+  background: var(--branco);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: var(--transicao);
+  display: flex;
+  flex-direction: column;
+}
+
+.plant-card:hover {
+  box-shadow: var(--sombra-hover);
+  transform: translateY(-2px);
+}
+
+.plant-card-foto {
+  position: relative;
+  height: 150px;
+  background: var(--verde-claro);
+}
+
+.plant-card-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.foto-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--verde-principal);
+  opacity: 0.45;
+}
+
+.foto-placeholder-grande {
+  border-radius: var(--raio);
+}
+
+.plant-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.plant-especie {
+  color: var(--cinza);
+  font-size: 0.85rem;
+  margin: 0 0 6px 0;
+  font-style: italic;
+}
+
+.plant-meta {
+  display: flex;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--verde-principal);
+  margin: 0 0 12px 0;
+}
+
+.plant-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.plant-card-actions .btn {
+  flex: 1;
+  padding: 8px;
+}
+
+/* ---------------------------------------------------------------------
+   BADGES DE STATUS
+   --------------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge-floating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.badge-bloco {
+  margin-top: 12px;
+}
+
+.status-pendente { background: var(--vermelho-claro); color: var(--vermelho); }
+.status-hoje { background: var(--amarelo-claro); color: var(--amarelo); }
+.status-emdia { background: var(--verde-claro); color: var(--verde-principal); }
+.status-semregistro { background: var(--cinza-claro); color: var(--cinza); }
+
+/* ---------------------------------------------------------------------
+   LISTA "PRÓXIMOS CUIDADOS" / AGENDA
+   --------------------------------------------------------------------- */
+
+.care-list, .agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.care-item, .agenda-item {
+  background: var(--branco);
+  border-radius: var(--raio);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--sombra);
+  flex-wrap: wrap;
+}
+
+.care-item-foto, .agenda-item-foto {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--verde-claro);
+  flex-shrink: 0;
+}
+
+.care-item-foto img, .agenda-item-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.care-item-foto .foto-placeholder, .agenda-item-foto .foto-placeholder {
+  color: var(--verde-principal);
+}
+
+.care-item-info, .agenda-item-info {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+}
+
+.care-item-nome, .agenda-item-nome {
+  font-weight: 650;
+  color: var(--verde-escuro);
+}
+
+.care-item-tipo, .agenda-item-data {
+  font-size: 0.82rem;
+  color: var(--cinza);
+  display: flex;
+  align-items: center;
+}
+
+.agenda-item-data strong {
+  color: var(--vermelho);
+  font-weight: 650;
+}
+
+.agenda-form-rega {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.agenda-form-rega input[type="date"] {
+  padding: 7px 8px;
+  border-radius: var(--raio-sm);
+  border: 1px solid #dde3dc;
+  font-size: 0.82rem;
+  font-family: inherit;
+}
+
+/* ---------------------------------------------------------------------
+   ESTADOS VAZIOS
+   --------------------------------------------------------------------- */
+
+.empty-state {
+  background: var(--branco);
+  border: 1px dashed #d7ddd3;
+  border-radius: var(--raio);
+  padding: 22px;
+  text-align: center;
+  color: var(--cinza);
+  font-size: 0.92rem;
+}
+
+.empty-state-lg {
+  padding: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.empty-state-lg h3 {
+  margin-top: 8px;
+}
+
+/* ---------------------------------------------------------------------
+   BARRA DE PESQUISA
+   --------------------------------------------------------------------- */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--branco);
+  border-radius: var(--raio-sm);
+  padding: 10px 16px;
+  box-shadow: var(--sombra);
+  margin-bottom: 22px;
+  color: var(--cinza);
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: transparent;
+  color: var(--verde-escuro);
+}
+
+.search-clear {
+  font-size: 0.82rem;
+  color: var(--verde-principal);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------
+   FORMULÁRIOS
+   --------------------------------------------------------------------- */
+
+.form-card {
+  background: var(--branco);
+  border-radius: var(--raio);
+  padding: 26px;
+  box-shadow: var(--sombra);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-row-filtros {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.form-row-adubacao {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  padding: 10px 12px;
+  border: 1px solid #dde3dc;
+  border-radius: var(--raio-sm);
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--verde-escuro);
+  background: var(--bege-claro);
+  transition: var(--transicao);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--verde-principal);
+  background: var(--branco);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.field-hint {
+  font-size: 0.76rem;
+  color: var(--cinza);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.form-actions-top {
+  margin-top: 0;
+}
+
+.foto-atual-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.foto-atual-preview img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--raio-sm);
+}
+
+.form-inline-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ---------------------------------------------------------------------
+   DETALHE DA PLANTA
+   --------------------------------------------------------------------- */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.detail-foto img {
+  width: 100%;
+  border-radius: var(--raio);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.detail-foto .foto-placeholder-grande {
+  aspect-ratio: 1 / 1;
+  background: var(--verde-claro);
+  border-radius: var(--raio);
+}
+
+.detail-info {
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-content: start;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-item-full {
+  grid-column: 1 / -1;
+}
+
+.info-label {
+  font-size: 0.78rem;
+  color: var(--cinza);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.info-value {
+  font-size: 0.98rem;
+  color: var(--verde-escuro);
+  font-weight: 500;
+}
+
+.quick-actions-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.quick-action {
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 18px;
+}
+
+.quick-action h3 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* ---------------------------------------------------------------------
+   TIMELINE / HISTÓRICO
+   --------------------------------------------------------------------- */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 14px;
+  background: var(--branco);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+  box-shadow: var(--sombra);
+  border-left: 4px solid var(--azul);
+}
+
+.timeline-rega { border-left-color: var(--azul); }
+.timeline-adubacao { border-left-color: var(--verde-principal); }
+
+.timeline-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  color: var(--verde-principal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.timeline-icon .icon { width: 18px; height: 18px; }
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.timeline-titulo {
+  font-weight: 650;
+  color: var(--verde-escuro);
+}
+
+.timeline-data {
+  font-size: 0.82rem;
+  color: var(--cinza);
+  white-space: nowrap;
+}
+
+.timeline-detalhe {
+  font-size: 0.85rem;
+  color: var(--cinza);
+  margin: 4px 0 0 0;
+}
+
+.filtros-card {
+  margin-bottom: 22px;
+}
+
+/* ---------------------------------------------------------------------
+   RESPONSIVO
+   --------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .detail-grid { grid-template-columns: 1fr; }
+  .quick-actions-card { grid-template-columns: 1fr; }
+  .form-row, .form-row-filtros, .form-row-adubacao { grid-template-columns: 1fr; }
+  .detail-info { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .nav-toggle { display: block; }
+
+  .main-nav {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--verde-escuro);
+    flex-direction: column;
+    padding: 8px 16px 16px;
+    gap: 4px;
+    display: none;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .nav-link { width: 100%; }
+
+  .agenda-item { flex-direction: column; align-items: flex-start; }
+  .agenda-form-rega { width: 100%; }
+  .agenda-form-rega input[type="date"] { flex: 1; }
+
+  .form-inline-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.4rem; }
+}

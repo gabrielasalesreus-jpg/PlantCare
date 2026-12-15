@@ -1,0 +1,1 @@
+Esta pasta armazena as fotos enviadas pelos usuários ao cadastrar/editar plantas. Pode ser mantida vazia.

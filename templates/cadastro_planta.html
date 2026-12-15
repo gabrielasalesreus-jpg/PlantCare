@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon_leaf, icon_x %}
+
+{% block title %}Nova Planta{% endblock %}
+
+{% block content %}
+
+  <div class="page-header">
+    <div>
+      <h1>Cadastrar nova planta</h1>
+      <p class="page-subtitle">Preencha as informações abaixo para adicionar uma planta ao seu jardim.</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <form method="post" enctype="multipart/form-data" novalidate>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nome">Nome popular *</label>
+          <input type="text" id="nome" name="nome" required maxlength="100"
+                 value="{{ form.get('nome', '') }}" placeholder="Ex: Samambaia da sala">
+        </div>
+
+        <div class="form-group">
+          <label for="especie">Espécie (opcional)</label>
+          <input type="text" id="especie" name="especie" maxlength="100"
+                 value="{{ form.get('especie', '') }}" placeholder="Ex: Nephrolepis exaltata">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="intervalo_rega">Intervalo de rega (dias) *</label>
+          <input type="number" id="intervalo_rega" name="intervalo_rega" required min="1" step="1"
+                 value="{{ form.get('intervalo_rega', '') }}" placeholder="Ex: 5">
+        </div>
+
+        <div class="form-group">
+          <label for="ultima_rega">Data da última rega (opcional)</label>
+          <input type="date" id="ultima_rega" name="ultima_rega" value="{{ form.get('ultima_rega', '') }}">
+          <span class="field-hint">Se informada, a próxima rega já será calculada automaticamente.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="observacoes">Observações</label>
+        <textarea id="observacoes" name="observacoes" rows="4"
+                  placeholder="Ex: fica perto da janela, prefere luz indireta...">{{ form.get('observacoes', '') }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="foto">Foto da planta (opcional)</label>
+        <input type="file" id="foto" name="foto" accept=".png,.jpg,.jpeg,.webp,.gif">
+        <span class="field-hint">Formatos aceitos: PNG, JPG, JPEG, WEBP ou GIF (até 5 MB).</span>
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ url_for('listar_plantas') }}" class="btn btn-secondary">{{ icon_x("btn-icon") }} Cancelar</a>
+        <button type="submit" class="btn btn-primary">{{ icon_leaf("btn-icon") }} Salvar planta</button>
+      </div>
+
+    </form>
+  </div>
+
+{% endblock %}
